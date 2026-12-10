@@ -20,14 +20,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://negotiatelikeawoman.co/closing-the-gap/">
 <meta property="og:title" content="Closing The Gap — a 12-month programme by Negotiate Like a Woman">
-<meta property="og:description" content="From undervalued and overlooked, to securing the reward, respect and influence your work deserves. The next cohort begins early 2027.">
+<meta property="og:description" content="From undervalued and overlooked, to securing the reward, respect and influence your work deserves.">
 <meta property="og:image" content="https://negotiatelikeawoman.co/assets/og-closing-the-gap-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Closing The Gap — a 12-month programme by Negotiate Like a Woman">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Closing The Gap — a 12-month programme by Negotiate Like a Woman">
-<meta name="twitter:description" content="From undervalued and overlooked, to securing the reward, respect and influence your work deserves. The next cohort begins early 2027.">
+<meta name="twitter:description" content="From undervalued and overlooked, to securing the reward, respect and influence your work deserves.">
 <meta name="twitter:image" content="https://negotiatelikeawoman.co/assets/og-closing-the-gap-v2.jpg">
 <style>
   :root{
@@ -251,14 +251,14 @@
           influence your work deserves.</p>
         <p style="font-size:1.15rem;color:var(--accent);max-width:34rem;margin:-1.2rem 0 2rem">
           The gap doesn't close by working harder. It closes by negotiating.</p>
-        <a class="btn" href="https://calendar.app.google/fqbEZRdWz8By6DTU9" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','book_call')">Book a conversation</a>
+        <a class="btn" href="#waitlist">Join the waitlist</a>
         <a class="btn ghost" href="#brochure" style="margin-left:0.6rem">Download the brochure</a>
       </div>
       <img class="hero-photo" src="/assets/lucy-portrait.jpg"
            alt="Lucy Watson, founder of Negotiate Like a Woman">
     </div>
     <div class="facts">
-      <div><span>Begins</span>Early 2027</div>
+      <div><span>Next cohort</span>To be announced</div>
       <div><span>Places</span>Maximum 8</div>
       <div><span>Format</span>Live, virtual</div>
       <div><span>Entry</span>By application</div>
@@ -491,7 +491,7 @@
           optional.</li>
         <li><strong>1:1 time with me</strong> whenever something significant is in play.</li>
       </ul>
-      <p><a class="btn" href="https://calendar.app.google/fqbEZRdWz8By6DTU9" target="_blank" rel="noopener" onclick="if(typeof gtag==='function')gtag('event','book_call')">Book a conversation</a>
+      <p><a class="btn" href="#waitlist">Join the waitlist</a>
         <a class="btn ghost" href="#brochure" style="margin-left:0.6rem">Full detail is in the
         brochure</a></p>
     </div>
@@ -559,12 +559,13 @@
 
     <h3 style="margin-top:2.5rem">How it works</h3>
     <ol class="steps">
+      <li><strong>Join the waitlist.</strong> You'll be the first to hear when the next cohort
+        opens.</li>
       <li><strong>We talk.</strong> Twenty minutes, to work out whether this is genuinely right
         for you, and for you to ask whatever you'd like to ask. No commitment either way — and
         if it isn't right, I'll say so.</li>
-      <li><strong>You apply.</strong> A short form, about five minutes. I'll send it to you, or
-        we can go through it together.</li>
-      <li><strong>Join.</strong> Choose how you'd like to pay, and you're in.</li>
+      <li><strong>You apply, and join.</strong> A short form, about five minutes. Then choose how
+        you'd like to pay, and you're in.</li>
     </ol>
 
     <div class="guarantee" style="border-color:var(--rule)">
@@ -589,13 +590,32 @@
         or rebuilding, or simply at a point where £3,500 isn't available to her — nominate
         her.</p>
     </div>
-    <p>The next cohort begins early 2027. Applications are reviewed as they arrive.</p>
-    <p style="margin-bottom:0.6rem"><a class="btn" href="https://calendar.app.google/fqbEZRdWz8By6DTU9" target="_blank" rel="noopener"
-      onclick="if(typeof gtag==='function')gtag('event','book_call')">Book a conversation</a></p>
-    <p class="hint" style="margin:0 0 1.4rem">Twenty minutes. No commitment either way.</p>
-    <p style="margin:0"><a href="https://tally.so/r/zx5ovg"
-      onclick="if(typeof gtag==='function')gtag('event','apply_direct')">Already know you want a
-      place? Apply here instead.</a></p>
+    <!-- Waitlist. Posts to the Brevo form "Closing the Gap waitlist" (adds to
+         Closing the Gap waitlist, Main list and All contacts) — the same form
+         used on negotiationwhisperer.co/121 and /podcast. No dates on this page
+         on purpose: when a cohort opens, email the waitlist rather than editing
+         dates here. -->
+    <div class="signup" id="waitlist">
+      <h3 style="margin-bottom:0.6rem">Join the waitlist</h3>
+      <p style="margin-bottom:1.4rem">The next cohort will be announced to the waitlist first.</p>
+      <form id="waitlistform" method="POST" target="brevo_sink"
+        action="https://fc846cc2.sibforms.com/serve/MUIFABzHvWX7wk3CIQiC-LZCgDFLG9CbyHxs5K6eYnfxTrZpHc-tTIvwTfsZyZpBJvn3-Xb7rKYjT-AskcMS9hbOs4TDrRyXZa4W3sc2_y26SxI8URNtWDTQbPwmc2c9fUmSBIYbzY_OMxWYFNBUOGEvN3Zsuc_vODHnkwczjr4ydO-Q5kLPAwsB3xu6GBfS3IrjMrMYF9hxVysizw==">
+        <label for="wl-fn">First name</label>
+        <input id="wl-fn" name="FIRSTNAME" type="text" maxlength="200" autocomplete="given-name" required>
+        <label for="wl-em">Email</label>
+        <input id="wl-em" name="EMAIL" type="email" autocomplete="email" required>
+        <input type="text" name="email_address_check" value="" tabindex="-1"
+               autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <input type="hidden" name="locale" value="en">
+        <input type="hidden" name="html_type" value="simple">
+        <p class="note">Updates on Closing The Gap, plus occasional news of my events and
+          services. Unsubscribe any time.
+          <a style="color:inherit" href="https://www.negotiationwhisperer.co/privacy_policy">Privacy notice</a>.</p>
+        <button class="btn" type="submit">Join the waitlist</button>
+      </form>
+      <p id="waitlistdone" style="display:none;margin:0;font-size:1.15rem">Thank you — you're on
+        the waitlist. I'll be in touch when the next cohort opens.</p>
+    </div>
   </div>
 </section>
 
@@ -809,6 +829,17 @@
     });
   });
 
+  var w = document.getElementById('waitlistform');
+  if (w) w.addEventListener('submit', function(){
+    setTimeout(function(){
+      w.style.display = 'none';
+      document.getElementById('waitlistdone').style.display = 'block';
+      if (typeof gtag === 'function') gtag('event', 'ctg_waitlist_signup', {
+        source: (window.__attrib && window.__attrib.utm_source) || 'direct'
+      });
+    }, 300);
+  });
+
   var f = document.getElementById('brochureform');
   if (!f) return;
   f.addEventListener('submit', function(){
@@ -943,7 +974,7 @@
     var loc  = where(a);
 
     var src = (window.__attrib && window.__attrib.utm_source) || 'direct';
-    if (href === '#apply')            ev('click_apply',     { location: loc, source: src });
+    if (href === '#waitlist')         ev('click_waitlist',  { location: loc, source: src });
     else if (href === '#brochure')    ev('click_brochure',  { location: loc });
     else if (/wa\.me|whatsapp/i.test(href)) ev('click_whatsapp', { location: loc });
     else if (/^mailto:/i.test(href))  ev('click_email',     { location: loc });
