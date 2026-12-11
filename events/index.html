@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Events — Negotiate Like a Woman</title>
-<meta name="description" content="Forthcoming events from Negotiate Like a Woman, including free live webinars and the Negotiation Supper Club.">
+<meta name="description" content="Forthcoming events from Negotiate Like a Woman, including Your Next Move, the free 5-day negotiation readiness challenge.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -128,6 +128,16 @@
     width:100%;padding:0.75rem 0.9rem;font-size:1rem;font-family:inherit;
     border:1px solid var(--rule);background:#fff;color:var(--ink);margin-bottom:1.1rem
   }
+  .signup input[type=tel],.signup select{
+    font:inherit;font-size:16px;padding:0.7rem 0.8rem;border:1px solid var(--rule);background:#fff;color:var(--ink)
+  }
+  .signup input[type=tel]{width:100%}
+  .signup .phone{display:flex;gap:0.5rem;margin-bottom:1.1rem}
+  .signup .phone select{flex:0 0 auto}
+  .challenge .sub{
+    font-family:system-ui,-apple-system,sans-serif;font-size:0.8rem;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--accent);margin:-0.4rem 0 1rem
+  }
   .signup input:focus{outline:2px solid var(--accent);outline-offset:-2px}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
   @media(max-width:560px){ .row{grid-template-columns:1fr} .signup{padding:1.6rem} }
@@ -181,6 +191,74 @@
     <div class="kicker">Negotiate Like a Woman</div>
     <h1>Forthcoming events</h1>
     <p class="lede">Virtual and in-person events — including the Negotiation Supper Club.</p>
+
+    <!-- ===================== CHALLENGE =====================
+         Same wording and same Brevo form as negotiationwhisperer.co/podcast
+         (Brevo form "Negotiation Readiness Challenge waitlist": its own list
+         plus Main list). Remove this whole block when the challenge is over;
+         the "new events coming soon" line then comes back by itself.
+         ===================================================== -->
+    <div class="event challenge" id="challenge">
+      <div class="when">New Year 2027</div>
+      <h2>Your Next Move</h2>
+      <p class="sub">The 5-day negotiation readiness challenge</p>
+      <p>In five days: a clear plan for your next move. Where you&rsquo;re aiming, what it&rsquo;s worth, and who you need on side.</p>
+      <p>15 minutes a day, delivered via WhatsApp. Free.</p>
+
+      <div class="signup">
+        <form id="nrcform" method="POST" target="brevo_sink"
+          action="https://fc846cc2.sibforms.com/serve/MUIFAMdewm0cc3_0reA8JoBs0n0c6DiOW7PWu2Z2ST9qmMauI48fxASbiSjx63435FOlLNJtEf6oOhxBoRQOeDkiGGDdFGTocpbnplgEblpXpo7A87SbcZzcOB-IOZglt8hh44NJ52tIJn-TMV07O7C3XUt3Eo499tjs-SzZkwb39ii51bXZg1IkmM5obBkIl2nWU8P8XsQIat_G_Q==">
+          <div class="row">
+            <div>
+              <label for="nrc-fn">First name</label>
+              <input type="text" id="nrc-fn" name="FIRSTNAME" maxlength="200" autocomplete="given-name" required>
+            </div>
+            <div>
+              <label for="nrc-em">Email</label>
+              <input type="email" id="nrc-em" name="EMAIL" autocomplete="email" required>
+            </div>
+          </div>
+          <label for="nrc-ph">Mobile (for WhatsApp)</label>
+          <div class="phone">
+            <select name="SMS__COUNTRY_CODE" aria-label="Country code">
+                <option value="+44" selected>UK +44</option>
+                <option value="+353">Ireland +353</option>
+                <option value="+46">Sweden +46</option>
+                <option value="+47">Norway +47</option>
+                <option value="+45">Denmark +45</option>
+                <option value="+358">Finland +358</option>
+                <option value="+31">Netherlands +31</option>
+                <option value="+32">Belgium +32</option>
+                <option value="+49">Germany +49</option>
+                <option value="+33">France +33</option>
+                <option value="+41">Switzerland +41</option>
+                <option value="+34">Spain +34</option>
+                <option value="+39">Italy +39</option>
+                <option value="+351">Portugal +351</option>
+                <option value="+1">US / Canada +1</option>
+                <option value="+61">Australia +61</option>
+                <option value="+64">New Zealand +64</option>
+                <option value="+65">Singapore +65</option>
+                <option value="+852">Hong Kong +852</option>
+                <option value="+971">UAE +971</option>
+                <option value="+91">India +91</option>
+                <option value="+27">South Africa +27</option>
+                </select>
+            <input type="tel" id="nrc-ph" name="SMS" autocomplete="tel-national" placeholder="7700 900000"
+              pattern="[0-9 ()+\-]{6,20}" title="Your mobile number, digits only" required>
+          </div>
+          <input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="locale" value="en">
+          <input type="hidden" name="html_type" value="simple">
+          <p class="consent">I&rsquo;ll use your mobile to send you the challenge via WhatsApp, and afterwards a light update &mdash; a message or two a month about what&rsquo;s coming up. Your email gets challenge news and occasional news of my events and services. Leave either at any time.
+            <a href="https://www.negotiationwhisperer.co/privacy_policy">Privacy notice</a>.</p>
+          <button class="btn" type="submit">Save my place</button>
+        </form>
+        <div id="nrcdone" style="display:none">
+          <p style="margin:0">You&rsquo;re in. Check your inbox &mdash; dates and details follow shortly, and we start in January.</p>
+        </div>
+      </div>
+    </div>
 
     <div id="upcoming"></div>
 
@@ -381,7 +459,7 @@ var EVENTS = [
   upcoming.sort(function(a,b){ return last(a) < last(b) ? -1 : 1; });
   past.sort(function(a,b){ return last(a) > last(b) ? -1 : 1; });
 
-  if (!upcoming.length){
+  if (!upcoming.length && !document.getElementById('challenge')){
     up.innerHTML = '<div class="none"><p><strong>New events coming very soon.</strong> ' +
       'Add your name below and be the first to hear.</p></div>';
   }
@@ -439,5 +517,26 @@ var EVENTS = [
 })();
 </script>
 
+<script>
+/* Challenge form: posts into the hidden iframe, then swaps to the thank-you line.
+   Brevo's SMS field wants national digits only: strip spaces and punctuation,
+   a repeated country code, and a leading trunk 0. */
+(function(){
+  var f = document.getElementById('nrcform');
+  if (!f) return;
+  f.addEventListener('submit', function(){
+    var ph = f.querySelector('input[name=SMS]');
+    var cc = f.querySelector('select[name=SMS__COUNTRY_CODE]').value.slice(1);
+    var raw = ph.value.trim(), d = raw.replace(/\D/g,'');
+    if (/^(\+|00)/.test(raw)) { d = d.replace(/^00/,''); if (d.indexOf(cc) === 0) d = d.slice(cc.length); }
+    ph.value = d.replace(/^0+/,'');
+    setTimeout(function(){
+      f.style.display = 'none';
+      document.getElementById('nrcdone').style.display = 'block';
+      if (typeof gtag === 'function') gtag('event', 'readiness_challenge_waitlist');
+    }, 250);
+  });
+})();
+</script>
 </body>
 </html>
