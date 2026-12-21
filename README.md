@@ -143,3 +143,11 @@ The full page as it was before the change is kept in two places:
 - `archive/calculator-with-breakdown-2026-12.html.txt` (a plain-text copy, so it isn't
   served as a live page)
 - git history, at commit `586f509` (the last version with the breakdown live)
+
+## Events page share preview (from 21 December 2026)
+
+Until the challenge ends, `/events/` shares on LinkedIn and elsewhere with the
+Your Next Move image (`assets/og-your-next-move.jpg`) and title. The previous
+values, including the Closing The Gap image (`assets/og-closing-the-gap-v2.jpg`,
+still in `assets/`), are written in a comment just above the share tags in
+`events/index.html`, ready to paste back.
