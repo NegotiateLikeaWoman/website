@@ -151,6 +151,7 @@
     .wrap{max-width:none;padding:0}
     h1,.lede,#pk,.calc,.gate,footer,#cookiebar,.noprint{display:none!important}
     #report{display:block!important;border:0;margin:0;padding:0}
+    #report[hidden]{display:none!important}
     #r-assump{display:block}
     .delay .bar,.delay .bar span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .callout{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -230,8 +231,15 @@
          onclick="if(typeof gtag==='function')gtag('event','click_challenge',{location:'calculator'})">Save my place</a>
     </div>
 
-    <!-- ===================== SUBSCRIBE ===================== -->
-    <div class="gate" id="gate">
+    <!-- ===================== SUBSCRIBE (PARKED until after the challenge) =====================
+         From 21 Dec 2026 the page points people to the challenge instead of the email
+         signup and breakdown. The signup (#gate) and breakdown (#report) are hidden with
+         the `hidden` attribute rather than deleted, because the page's script still
+         refers to them. To bring them back, delete `hidden` from both. The full page as
+         it was is also kept in archive/calculator-with-breakdown-2026-12.html.txt and
+         in git under the tag calculator-breakdown-2026-12.
+         ====================================================================================== -->
+    <div class="gate" id="gate" hidden>
       <p>I run events and webinars to help women who are done being undervalued negotiate the
         pay, influence and opportunities they deserve.</p>
       <p id="promise"></p>
@@ -268,7 +276,7 @@
     <iframe name="lead_sink" style="display:none" title="form target"></iframe>
 
     <!-- ===================== THE BREAKDOWN ===================== -->
-    <div id="report" aria-live="polite">
+    <div id="report" aria-live="polite" hidden>
       <div class="kicker" id="r-kicker">How to start closing your gap</div>
       <h2 id="r-title">—</h2>
       <p class="noprint" style="font-family:system-ui,-apple-system,sans-serif;font-size:0.9rem;color:var(--ink-soft)">A copy is on its way to your inbox. If you can't see it in a few minutes, check your Promotions tab and spam folder.</p>

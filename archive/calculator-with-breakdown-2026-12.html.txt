@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The pay gap calculator — what one conversation costs you | Negotiate Like a Woman</title>
+<meta name="description" content="A gap in pay that looks modest at the time compounds over a career. Put in a number and see what one conversation could cost you by retirement, in today's money.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#7d2b3f">
+<link rel="canonical" href="https://negotiatelikeawoman.co/calculator/">
+<meta property="og:site_name" content="Negotiate Like a Woman">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://negotiatelikeawoman.co/calculator/">
+<meta property="og:title" content="What could one pay conversation cost you?">
+<meta property="og:description" content="A pay gap that looks modest at the time compounds over a career. A free calculator: see what it adds up to by retirement, in today's money.">
+<meta property="og:image" content="https://negotiatelikeawoman.co/assets/og-calculator.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The pay gap calculator from Negotiate Like a Woman">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What could one pay conversation cost you?">
+<meta name="twitter:description" content="A pay gap that looks modest at the time compounds over a career. A free calculator: see what it adds up to by retirement.">
+<meta name="twitter:image" content="https://negotiatelikeawoman.co/assets/og-calculator.jpg">
+<style>
+  :root{
+    --ink:#1a1f2b; --ink-soft:#4a5260; --paper:#fbf9f6; --paper-alt:#f2ede7;
+    --accent:#7d2b3f; --accent-soft:#a8536a; --rule:#ddd5cb;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:Georgia,'Times New Roman',serif; font-size:18px; line-height:1.65;
+    -webkit-font-smoothing:antialiased; display:flex; flex-direction:column; min-height:100vh;
+  }
+  .wrap{max-width:44rem;margin:0 auto;padding:0 1.6rem;width:100%}
+  main{flex:1;padding:4rem 0 4.5rem}
+  .kicker{
+    font-family:system-ui,-apple-system,sans-serif;font-size:0.78rem;letter-spacing:0.18em;
+    text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem
+  }
+  h1{font-size:clamp(2.1rem,5.4vw,3.1rem);font-weight:normal;line-height:1.12;margin:0 0 1.2rem;letter-spacing:-0.01em}
+  h2{font-size:clamp(1.5rem,3.2vw,1.9rem);font-weight:normal;line-height:1.25;margin:0 0 1rem}
+  h3{font-size:1.15rem;font-weight:600;margin:0 0 0.5rem}
+  p{margin:0 0 1.1rem}
+  a{color:var(--accent)}
+  .lede{font-size:1.18rem;color:var(--ink-soft);margin-bottom:2.2rem}
+  .sans{font-family:system-ui,-apple-system,sans-serif}
+
+  /* calculator */
+  .calc{background:var(--paper-alt);padding:2.2rem}
+  .calc label{display:block;font-family:system-ui,-apple-system,sans-serif;font-size:0.9rem;margin-bottom:0.4rem}
+  .calc .field{margin-bottom:1.4rem}
+  .calc .field.three{display:grid;grid-template-columns:repeat(2,minmax(0,16rem));gap:1.4rem;align-items:start}
+  .calc .hint{font-family:system-ui,-apple-system,sans-serif;font-size:0.78rem;color:var(--ink-soft);margin:0.5rem 0 0;line-height:1.5}
+  @media(max-width:560px){ .calc{padding:1.5rem} .calc .field.three{grid-template-columns:1fr} }
+  .calc input{
+    font-family:Georgia,serif;font-size:1.35rem;padding:0.6rem 0.8rem;width:100%;max-width:16rem;
+    border:1px solid var(--rule);background:#fff;color:var(--ink)
+  }
+  .calc .amount{display:flex;gap:0.5rem;align-items:stretch;max-width:16rem}
+  .calc .amount select{
+    font-family:Georgia,serif;font-size:1.05rem;padding:0.6rem 0.4rem;
+    border:1px solid var(--rule);background:#fff;color:var(--ink);cursor:pointer
+  }
+  .calc .amount input{flex:1;max-width:none}
+  .result{margin-top:1.6rem;padding-top:1.6rem;border-top:1px solid var(--rule)}
+  .result .big{font-size:clamp(2.2rem,6vw,3.2rem);color:var(--accent);line-height:1.1;display:block;margin-bottom:0.5rem}
+  .muted{font-size:0.75rem;color:var(--ink-soft);font-family:system-ui,-apple-system,sans-serif;line-height:1.5}
+  .assump{margin:0;padding-left:1.1rem}
+  .assump li{margin-bottom:0.3rem}
+
+  /* gate */
+  .gate{border-top:2px solid var(--accent);margin-top:3rem;padding-top:1.8rem}
+  ul.gets{list-style:none;padding:0;margin:0 0 1.8rem}
+  ul.gets li{padding:0.7rem 0 0.7rem 1.6rem;border-bottom:1px solid var(--rule);position:relative}
+  ul.gets li::before{content:'';position:absolute;left:0;top:1.35rem;width:0.6rem;height:2px;background:var(--accent)}
+  ul.gets strong{font-weight:600}
+  .signup{background:var(--paper-alt);padding:2rem 2.2rem}
+  .signup label{display:block;font-family:system-ui,-apple-system,sans-serif;font-size:0.9rem;margin-bottom:0.35rem}
+  .signup input[type=text],.signup input[type=email]{
+    width:100%;padding:0.75rem 0.9rem;font-size:1rem;font-family:inherit;
+    border:1px solid var(--rule);background:#fff;color:var(--ink);margin-bottom:1.1rem
+  }
+  .signup input:focus{outline:2px solid var(--accent);outline-offset:-2px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:560px){ .row{grid-template-columns:1fr} .signup{padding:1.5rem} }
+  fieldset.choice{border:0;padding:0;margin:0 0 1.2rem}
+  fieldset.choice legend{font-family:system-ui,-apple-system,sans-serif;font-size:0.9rem;padding:0;margin-bottom:0.6rem}
+  fieldset.choice label{
+    display:flex;align-items:flex-start;gap:0.55rem;margin:0 0 0.55rem;
+    font-family:system-ui,-apple-system,sans-serif;font-size:0.95rem;cursor:pointer;line-height:1.4
+  }
+  fieldset.choice input{accent-color:var(--accent);margin-top:0.2rem}
+  fieldset.choice label{display:inline-flex;margin-right:1.4rem}
+  .consent{font-family:system-ui,-apple-system,sans-serif;font-size:0.85rem;color:var(--ink-soft);line-height:1.5;margin:0.2rem 0 1.2rem}
+  .btn{
+    display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border:0;cursor:pointer;
+    padding:0.95rem 2rem;font-family:system-ui,-apple-system,sans-serif;font-size:0.95rem;letter-spacing:0.03em
+  }
+  .btn:hover{background:var(--accent-soft)}
+  .btn.ghost{background:none;color:var(--accent);border:1px solid var(--accent)}
+  .btn.ghost:hover{background:var(--accent);color:#fff}
+
+  /* report */
+  #report{display:none;border-top:2px solid var(--accent);margin-top:3rem;padding-top:1.8rem}
+  #report.show{display:block}
+  .rsec{margin:0 0 2.6rem}
+  .delay{margin:1.2rem 0 0.8rem}
+  .delay .r{display:grid;grid-template-columns:9rem 1fr 8.5rem;gap:0.8rem;align-items:center;padding:0.45rem 0;
+    font-family:system-ui,-apple-system,sans-serif;font-size:0.9rem}
+  .delay .bar{height:0.9rem;background:var(--paper-alt)}
+  .delay .bar span{display:block;height:100%;background:var(--accent)}
+  .delay .r.now .bar span{background:var(--accent-soft)}
+  .delay .amt{text-align:right;font-variant-numeric:tabular-nums}
+  @media(max-width:560px){ .delay .r{grid-template-columns:6.5rem 1fr 7rem;font-size:0.82rem} }
+  .callout{background:var(--paper-alt);padding:1.4rem 1.6rem;font-size:1.05rem}
+  ol.next{counter-reset:s;list-style:none;padding:0;margin:1.2rem 0 1.6rem}
+  ol.next li{counter-increment:s;padding-left:2.6rem;position:relative;margin-bottom:1.1rem}
+  ol.next li::before{
+    content:counter(s);position:absolute;left:0;top:0.15rem;width:1.7rem;height:1.7rem;border:1px solid var(--accent);
+    color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:0.85rem;
+    font-family:system-ui,-apple-system,sans-serif;border-radius:50%
+  }
+  .about{display:grid;grid-template-columns:7rem 1fr;gap:1.4rem;align-items:start;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--rule)}
+  .about img{width:7rem;display:block}
+  .about p{font-size:0.98rem}
+  @media(max-width:520px){ .about{grid-template-columns:1fr} }
+
+  footer{background:var(--ink);color:var(--paper-alt);padding:2.6rem 0;font-size:0.85rem;font-family:system-ui,-apple-system,sans-serif}
+  footer a{color:var(--paper-alt)}
+  footer p{margin:0 0 0.6rem}
+  footer p:last-child{margin:0;opacity:0.75}
+  /* gap status */
+  .status{display:none;margin:-0.4rem 0 1.4rem}
+  .status.show{display:block}
+  .status .opts label{display:flex;align-items:center;gap:0.5rem;font-size:0.95rem;margin:0 0 0.5rem;cursor:pointer}
+  .status .opts input[type=radio]{accent-color:var(--accent)}
+  .status .dur{display:inline-flex;align-items:center;gap:0.5rem;margin-left:1.6rem}
+  .status .dur input{width:5rem;font-size:1.05rem;padding:0.35rem 0.5rem}
+  ol.next h4{font-size:1.08rem;font-weight:600;margin:0 0 0.5rem}
+  ol.next p{margin:0 0 0.8rem}
+  .printbtn{margin-top:0.4rem}
+  #r-assump{display:none}
+  @media print{
+    @page{margin:16mm}
+    body{font-size:11.5pt;display:block;background:#fff}
+    main{padding:0}
+    .wrap{max-width:none;padding:0}
+    h1,.lede,#pk,.calc,.gate,footer,#cookiebar,.noprint{display:none!important}
+    #report{display:block!important;border:0;margin:0;padding:0}
+    #r-assump{display:block}
+    .delay .bar,.delay .bar span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .callout{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    ol.next li,.delay,.callout{break-inside:avoid}
+    h3,h4{break-after:avoid}
+    .about{break-inside:avoid}
+  }
+</style>
+<script src="/assets/analytics.js" defer></script>
+</head>
+<body>
+
+<main>
+  <div class="wrap">
+    <div class="kicker" id="pk">The cost of being undervalued</div>
+    <h1>What could one conversation cost you?</h1>
+    <p class="lede">Think of a gap in your pay — one you have now, or one in a conversation coming up.
+      Today, the difference looks modest. But a lower starting point follows you: every later
+      rise builds on it, and the gap compounds.</p>
+
+    <!-- ===================== CALCULATOR =====================
+         Same maths and assumptions as the copy on /closing-the-gap/.
+         If you change the inflation figures or the assumptions here,
+         change them there too (or remove the copy from that page and
+         link here instead).
+         ====================================================== -->
+    <div class="calc">
+      <div class="field">
+        <label for="gap">How big is the gap, a year?</label>
+        <div class="amount">
+          <select id="cur" aria-label="Currency">
+            <option value="GBP">£ GBP</option>
+            <option value="USD">$ USD</option>
+            <option value="EUR">€ EUR</option>
+          </select>
+          <input id="gap" type="number" min="0" max="500000" step="500" value="10000" inputmode="numeric">
+        </div>
+        <p class="hint">The difference between what you're paid and what you could
+          realistically secure.</p>
+      </div>
+      <div class="field three">
+        <div>
+          <label for="age">Your age</label>
+          <input id="age" type="number" min="18" max="80" step="1" value="40" inputmode="numeric">
+        </div>
+        <div>
+          <label for="ret">Retiring at</label>
+          <input id="ret" type="number" min="40" max="85" step="1" value="68" inputmode="numeric">
+          <p class="hint" id="rethint"></p>
+        </div>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <span class="big" id="out">—</span>
+        <p id="outline" style="margin:0 0 0.6rem"></p>
+        <p id="outnow" style="margin:0 0 1rem;color:var(--accent)"></p>
+        <div class="muted">
+          <ul class="assump">
+            <li><strong>Everything is in today's money</strong>, so you can compare it with your
+              pay now.</li>
+            <li><strong>The gap grows 1.5% a year above inflation</strong>, tracking senior pay
+              progression.</li>
+            <li><strong>All of it goes into your pension</strong>, earning 3% a year above
+              inflation. Paid in that way, the gap counts in full, before tax.</li>
+          </ul>
+          <p style="margin:0.5rem 0 0">Illustrative only, and not financial advice.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== CHALLENGE CTA (Jan 2027 — review after 29 Jan) ===================== -->
+    <div class="gate noprint" id="challenge-cta">
+      <p><strong>Ready to start closing it?</strong> Join Your Next Move, my free five-day
+        challenge (25&ndash;29 January 2027). You&rsquo;ll get yourself into the strongest
+        possible position for your next move, where you are now or somewhere new.</p>
+      <a class="btn" href="/events/#challenge"
+         onclick="if(typeof gtag==='function')gtag('event','click_challenge',{location:'calculator'})">Save my place</a>
+    </div>
+
+    <!-- ===================== SUBSCRIBE ===================== -->
+    <div class="gate" id="gate">
+      <p>I run events and webinars to help women who are done being undervalued negotiate the
+        pay, influence and opportunities they deserve.</p>
+      <p id="promise"></p>
+
+      <div class="signup">
+        <!-- ============ FORM WIRING — set before launch ============
+             Set LEAD.action (in SETTINGS below) to your email platform's form
+             endpoint and match LEAD.fields to its field names. Until then the
+             breakdown still shows, but nothing is captured.
+             See calculator/EMAIL.md for what the platform needs.
+             ========================================================= -->
+        <form id="leadform" novalidate>
+          <div class="row">
+            <div>
+              <label for="fn">First name</label>
+              <input type="text" id="fn" maxlength="200" autocomplete="given-name" required>
+            </div>
+            <div>
+              <label for="em">Email</label>
+              <input type="email" id="em" autocomplete="email" required>
+            </div>
+          </div>
+          <fieldset class="choice">
+            <legend>Would you like to hear about in-person events in London?</legend>
+            <label><input type="radio" name="london" value="1"> Yes, those too</label>
+            <label><input type="radio" name="london" value="2"> No — I'm not near London</label>
+          </fieldset>
+          <p class="consent" id="formerr" style="color:var(--accent);display:none"></p>
+          <button class="btn" type="submit">Subscribe &amp; show me how to close my gap</button>
+          <p class="consent" style="margin:0.8rem 0 0">(Unsubscribe at any time.)</p>
+        </form>
+      </div>
+    </div>
+    <iframe name="lead_sink" style="display:none" title="form target"></iframe>
+
+    <!-- ===================== THE BREAKDOWN ===================== -->
+    <div id="report" aria-live="polite">
+      <div class="kicker" id="r-kicker">How to start closing your gap</div>
+      <h2 id="r-title">—</h2>
+      <p class="noprint" style="font-family:system-ui,-apple-system,sans-serif;font-size:0.9rem;color:var(--ink-soft)">A copy is on its way to your inbox. If you can't see it in a few minutes, check your Promotions tab and spam folder.</p>
+      <p class="muted" id="r-assump"></p>
+
+      <div class="rsec">
+        <h3>The cost of waiting</h3>
+        <p id="r-delay-intro"></p>
+        <div class="delay" id="r-delay"></div>
+        <p class="muted">What you never win back, depending on when the gap closes. Measured at
+          retirement, in today's money.</p>
+      </div>
+
+      <div class="rsec">
+        <h3>Three steps to start closing it</h3>
+        <ol class="next">
+          <li>
+            <h4>Is there a path to closing the gap where you are?</h4>
+            <p>In a challenging job market that favours employers, closing a significant,
+              longstanding pay gap can be difficult without changing the scope of your role. The
+              existing arrangement has become a precedent, even if the gap is acknowledged.</p>
+            <p>A substantial shift may require a step up, broader responsibilities or a move
+              towards higher-value activities. That gives you a credible argument that your
+              contribution has changed — and your compensation should change with it.</p>
+            <p>Is that realistic where you are? Think about the firm's priorities, the
+              opportunities available and whose support you would need.</p>
+          </li>
+          <li>
+            <h4>Where could you make a uniquely valuable contribution?</h4>
+            <p>What problem or opportunity matters most to your line manager? What makes you
+              uniquely positioned to address it, or a key component of it? And what change in your
+              role would enable you to do so?</p>
+            <p>An ask that makes your boss's life easier, or allows them to sleep at night, is far
+              easier to say yes to.</p>
+          </li>
+          <li>
+            <h4>Whose backing would make it happen?</h4>
+            <p>Your line manager may not be the only person influencing your role and
+              compensation. Whose opinions do they trust? Who has the power of veto? Who would you
+              want advocating for you?</p>
+            <p>Understand what matters to those people, too. Where could you align your interests
+              so that supporting your progression also serves their priorities?</p>
+            <p>Start those conversations early. Otherwise, someone else's name may already be in
+              the picture by the time an opportunity arises.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="rsec">
+        <div class="noprint">
+          <button class="btn printbtn" type="button" id="r-print">Print / save as PDF</button>
+          <p style="margin-top:1rem"><a href="#" id="r-edit">Change my numbers</a></p>
+        </div>
+      </div>
+
+      <div class="about">
+        <img src="/assets/lucy-corporate.jpg" alt="Lucy Watson">
+        <div>
+          <p>I'm Lucy Watson, a negotiation strategist and founder of Negotiate Like a Woman. I
+            spent 25 years in financial services and technology, including at Barclays and Oliver
+            Wyman, and was co-founder of a tech start-up. I now work with ambitious women on the
+            conversations that set their pay, their influence and their opportunities.</p>
+          <p style="margin:0">negotiatelikeawoman.co</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="/events/">Events</a> &nbsp;·&nbsp;
+       <a href="/closing-the-gap/">Closing The Gap</a> &nbsp;·&nbsp;
+       <a href="mailto:support@negotiationwhisperer.co">support@negotiationwhisperer.co</a></p>
+    <p>Negotiate Like a Woman is a trading name of Negotiation Whisperer Ltd, registered in
+       England and Wales, company no. 16808191.</p>
+    <p>© 2026 Lucy Watson &nbsp;·&nbsp;
+       <a href="https://www.negotiationwhisperer.co/privacy_policy">Privacy</a> &nbsp;·&nbsp;
+       <a href="#" onclick="cookiePrefs();return false">Cookie settings</a> &nbsp;·&nbsp;
+       <a href="/terms/">Terms</a></p>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   SETTINGS — edit here
+   ===================================================================== */
+/* Consent record. Brevo form fields hold 200 characters at most, so each signup
+   stores this version code; the wording it stands for is kept here. Change the
+   code whenever the subscribe wording changes.
+   calculator-v1 (19 Nov 2026): "I run events and webinars to help women who are done
+   being undervalued negotiate the pay, influence and opportunities they deserve.
+   Subscribe to stay in the loop about what's coming up. And to get you started, I'll
+   send you a free breakdown of your pay gap and the cost of waiting to close it,
+   together with three key steps to start addressing it—straight to your inbox.
+   [Subscribe & send me my personalised breakdown] (Unsubscribe at any time.)"
+   calculator-v2 (20 Nov 2026): first paragraph unchanged; then "Subscribe to stay in the
+   loop about what's coming up. And to get you started, I'll send you three practical
+   steps to start closing your pay gap, along with what waiting would cost you, straight
+   to your inbox. [Subscribe & show me how to close my gap] (Unsubscribe at any time.)" */
+var CONSENT_VERSION = 'calculator-v2';
+
+var LEAD = {
+  // Form endpoint of your email platform. Empty = nothing is captured yet.
+  action: 'https://fc846cc2.sibforms.com/serve/MUIFAAB1QLOfdJRikj-tEMfek-rLQ_bWGIJGDcXg5IjZeKVV6E1u4U0WImBbUaQ-evWNl-iHGMyYsMmhvHdMDsU6VPjh4NRWeYrsl5dDCPpX-pQhRxH536GwJcdwjKfQe4_MEhGdU4Qsn_HT47NEMAZllxnEVhflBbN7HZp3RwvHGaxK_46jC4cAbGhCKefDE1dCncvWQ8j2noxDPQ==',  // Brevo form "Calculator signup"
+  // Left: what the page sends. Right: the platform's field name. Create a
+  // matching custom field / attribute for each in the platform.
+  // The email is built from these — see calculator/EMAIL.md.
+  fields: {
+    firstName:   'FIRSTNAME',
+    email:       'EMAIL',
+    signupDate:  'SIGNUP_DATE',        // YYYY-MM-DD
+    consentText: 'CONSENT_TEXT',       // version of the wording shown — see CONSENT_VERSION
+    total:       'CALC_TOTAL',         // e.g. "£510,000" — what closing it today wins back
+    lost:        'CALC_LOST_INCOME',
+    growth:      'CALC_GROWTH',
+    perYear:     'CALC_GAP_YEAR',
+    perMonth:    'CALC_GAP_MONTH',
+    london:      'LONDON_EVENTS',      // 1 = yes, 2 = no
+    retireAt:    'CALC_RETIRE_AT',
+    lost1:       'CALC_LOST_1Y',       // never won back if it closes in a year
+    lost5:       'CALC_LOST_5Y'        //   … in five years
+  },
+  // Anything else the platform needs posted as-is (e.g. Brevo's locale fields).
+  extra: { email_address_check:'', locale:'en' }
+};
+</script>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var gap=$('gap'), age=$('age'), ret=$('ret'), cur=$('cur');
+
+  var PAY = 0.015;   // gap grows this much above inflation
+  var RET = 0.03;    // investment return above inflation
+  var SYM  = { GBP:'£', USD:'$', EUR:'€' };
+  var NOTE = { GBP:'68 is the UK State Pension age for anyone born after April 1977.',
+               USD:'67 is full Social Security retirement age for anyone born after 1959.', EUR:'' };
+  var WAITS = [1, 5];   // years of delay shown in the breakdown
+
+  function sym(){ return SYM[cur.value] || '£'; }
+  function round(n){
+    if (n >= 1000000) return sym() + (Math.round(n/100000)/10) + 'm';
+    var step = n >= 100000 ? 10000 : (n >= 20000 ? 5000 : (n >= 2000 ? 1000 : 10));
+    return sym() + (Math.round(n/step)*step).toLocaleString('en-GB');
+  }
+
+  /* From today forward. Year t's shortfall is gap·(1+PAY)^t, arriving at the end
+     of the year and invested until retirement. All in today's money. */
+  function model(){
+    var g  = Math.min(Math.max(parseFloat(gap.value) || 0, 0), 500000);
+    var ag = parseInt(age.value, 10), rt = parseInt(ret.value, 10);
+    if (g <= 0 || !ag || !rt) return null;
+    var years = Math.min(Math.max(rt - ag, 0), 50);
+    if (years < 1) return null;
+    var val = [], lost = 0, total = 0;
+    for (var t = 0; t < years; t++){
+      var yr = g * Math.pow(1 + PAY, t), v = yr * Math.pow(1 + RET, years - 1 - t);
+      val.push(v); lost += yr; total += v;
+    }
+    // what's gone for good if the gap stays open for k more years
+    function lostIfWait(k){
+      var s = 0;
+      for (var i = 0; i < Math.min(k, years); i++) s += val[i];
+      return s;
+    }
+    return { g:g, ag:ag, rt:rt, years:years, lost:lost, total:total, growth:total - lost, lostIfWait:lostIfWait };
+  }
+
+  function update(){
+    $('rethint').textContent = NOTE[cur.value] || '';
+    $('rethint').style.display = NOTE[cur.value] ? '' : 'none';
+    var m = model();
+    if (!m){ $('out').textContent = '—'; $('outnow').textContent = ''; $('outline').textContent = ''; return; }
+    $('out').textContent = round(m.total);
+    $('outline').textContent = 'what that gap could cost you by retirement, in today’s money, if the extra income went into your pension';
+    $('outnow').textContent = 'Of which lost income ' + round(m.lost) + ', investment growth ' + round(m.growth) + '.';
+    if (unlocked) renderReport();
+  }
+
+  $('promise').textContent = 'Subscribe to stay in the loop about what’s coming up. And to get you started, I’ll send you three practical steps to start closing your pay gap, along with what waiting would cost you, straight to your inbox.';
+
+  /* ---------- the breakdown ---------- */
+  var unlocked = false;
+
+  function waitRows(m){
+    var rows = [{ label:'Close it today', v:0 }];
+    WAITS.filter(function(k){ return k < m.years; }).forEach(function(k){
+      rows.push({ label: 'Wait ' + k + (k === 1 ? ' year' : ' years'), v:m.lostIfWait(k) });
+    });
+    rows.push({ label:'Never close it', v:m.total });
+    return rows;
+  }
+
+  function renderReport(){
+    var m = model(); if (!m) return;
+    var name = ($('fn').value || '').trim();
+    $('r-kicker').textContent = 'How to start closing your gap';
+    $('r-title').textContent = 'A gap of ' + round(m.g) + ' a year adds up to ' + round(m.total) + ' by the time you’re ' + m.rt + ', assuming it goes into your pension.';
+    $('r-assump').textContent = 'Gap entered: ' + sym() + Number(gap.value).toLocaleString('en-GB') + ' a year. Age ' + m.ag +
+      ', retiring at ' + m.rt + '. In today’s money; gap grows 1.5% a year above inflation; paid into a pension, earning 3% above inflation. Illustrative only, not financial advice.';
+
+    var intro = 'Close the gap today and you could retire with the full ' + round(m.total) + ' in your pension. Every year it stays open, part of it is gone for good';
+    var w = WAITS.filter(function(k){ return k < m.years; });
+    if (w.length) intro += ': wait a year and <strong>' + round(m.lostIfWait(1)) + '</strong> is never coming back' +
+      (w.length > 1 ? '; wait ' + w[1] + ' years and it’s <strong>' + round(m.lostIfWait(w[1])) + '</strong>' : '');
+    intro += '.';
+    $('r-delay-intro').innerHTML = intro;
+
+    $('r-delay').innerHTML = waitRows(m).map(function(r){
+      var pct = m.total ? Math.max(r.v / m.total * 100, r.v > 0 ? 1 : 0) : 0;
+      return '<div class="r"><span>' + r.label + '</span>' +
+        '<div class="bar"><span style="width:' + pct.toFixed(1) + '%"></span></div>' +
+        '<span class="amt">' + (r.v > 0 ? round(r.v) + ' lost' : 'nothing lost') + '</span></div>';
+    }).join('');
+
+  }
+
+  function summary(m){
+    var L = [ $('r-title').textContent,
+      'Lost income ' + round(m.lost) + '; investment growth ' + round(m.growth) + '.' ];
+    waitRows(m).forEach(function(r){ L.push(r.label + ': ' + (r.v > 0 ? round(r.v) + ' never won back' : 'nothing lost')); });
+    L.push($('r-assump').textContent);
+    return L.join('\n');
+  }
+
+  function unlock(scroll){
+    unlocked = true;
+    $('gate').style.display = 'none';
+    $('report').classList.add('show');
+    renderReport();
+    if (scroll) $('report').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  /* ---------- capture ---------- */
+  function post(data){
+    if (!LEAD.action){ if (window.console) console.warn('LEAD.action not set: lead not captured', data); return; }
+    var f = document.createElement('form');
+    f.method = 'POST'; f.action = LEAD.action; f.target = 'lead_sink'; f.style.display = 'none';
+    function add(k, v){ var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; f.appendChild(i); }
+    Object.keys(data).forEach(function(k){ if (LEAD.fields[k]) add(LEAD.fields[k], data[k]); });
+    Object.keys(LEAD.extra).forEach(function(k){ add(k, LEAD.extra[k]); });
+    var at = window.__attrib || {};
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term'].forEach(function(k){ if (at[k]) add(k.toUpperCase(), at[k]); });
+    document.body.appendChild(f); f.submit();
+  }
+
+  $('leadform').addEventListener('submit', function(e){
+    e.preventDefault();
+    var err = $('formerr'), em = $('em').value.trim(), fn = $('fn').value.trim();
+    var msg = !fn ? 'Please add your first name.' :
+              !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) ? 'Please check your email address.' :
+              !document.querySelector('input[name=london]:checked') ? 'Please say whether you\u2019d like London events.' :
+              !model() ? 'Please complete the calculator first.' : '';
+    if (msg){ err.textContent = msg; err.style.display = 'block'; return; }
+    err.style.display = 'none';
+    var m = model();
+    var consent = CONSENT_VERSION;
+    unlock(true);
+    post({ firstName:fn, email:em, london:document.querySelector('input[name=london]:checked').value, signupDate:new Date().toISOString().slice(0,10), consentText:consent,
+      total:round(m.total), lost:round(m.lost), growth:round(m.growth), perYear:round(m.g), perMonth:round(m.g/12),
+      retireAt:String(m.rt), lost1:round(m.lostIfWait(1)), lost5:round(m.lostIfWait(5)) });
+    if (typeof gtag === 'function') gtag('event', 'generate_lead', {
+      lead_source:'calculator', source:(window.__attrib && window.__attrib.utm_source) || 'direct' });
+  });
+
+  $('r-print').addEventListener('click', function(){ window.print(); });
+  $('r-edit').addEventListener('click', function(e){ e.preventDefault(); gap.focus(); gap.scrollIntoView({ behavior:'smooth', block:'center' }); });
+
+  [gap, age, ret, cur].forEach(function(el){
+    el.addEventListener('input', update); el.addEventListener('change', update);
+  });
+  update();
+
+  // GA4
+  var started = false, t;
+  ['gap','age','ret'].forEach(function(id){
+    $(id).addEventListener('input', function(){
+      if (typeof gtag !== 'function') return;
+      if (!started){ started = true; gtag('event', 'calculator_start', { page:'calculator' }); }
+      clearTimeout(t);
+      t = setTimeout(function(){ gtag('event', 'calculator_used', {
+        page:'calculator', gap_amount:Number(gap.value||0), age:Number(age.value||0) }); }, 1500);
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -124,3 +124,22 @@ four files.
 ### Parked for later
 
 - Company address details for the Terms page and enrolment agreement
+
+---
+
+## Calculator: challenge mode (from 21 December 2026)
+
+Until the Your Next Move challenge is over (29 January 2027), `/calculator/` sends
+people to the challenge sign-up instead of offering the email sign-up and the
+personalised breakdown.
+
+The sign-up form and the breakdown are still in `calculator/index.html`, hidden with
+the `hidden` attribute on `<div id="gate">` and `<div id="report">`. **To switch the
+breakdown back on, delete `hidden` from both** — and update or remove the challenge
+box (`id="challenge-cta"`) at the same time.
+
+The full page as it was before the change is kept in two places:
+
+- `archive/calculator-with-breakdown-2026-12.html.txt` (a plain-text copy, so it isn't
+  served as a live page)
+- the git tag `calculator-breakdown-2026-12`
