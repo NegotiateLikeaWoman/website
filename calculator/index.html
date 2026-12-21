@@ -67,6 +67,9 @@
   }
   .calc .amount input{flex:1;max-width:none}
   .result{margin-top:1.6rem;padding-top:1.6rem;border-top:1px solid var(--rule)}
+  .calcbtn{margin-top:0.4rem}
+  .nextstep{background:#fff;border-left:3px solid var(--accent);padding:1.2rem 1.4rem;margin:0 0 1.4rem}
+  .nextstep p{margin:0 0 1rem}
   .result .big{font-size:clamp(2.2rem,6vw,3.2rem);color:var(--accent);line-height:1.1;display:block;margin-bottom:0.5rem}
   .muted{font-size:0.75rem;color:var(--ink-soft);font-family:system-ui,-apple-system,sans-serif;line-height:1.5}
   .assump{margin:0;padding-left:1.1rem}
@@ -204,10 +207,21 @@
         </div>
       </div>
 
-      <div class="result" aria-live="polite">
+      <button class="btn calcbtn" type="button" id="calcbtn">Calculate what it costs me</button>
+
+      <div class="result" id="result" aria-live="polite" hidden>
         <span class="big" id="out">—</span>
         <p id="outline" style="margin:0 0 0.6rem"></p>
         <p id="outnow" style="margin:0 0 1rem;color:var(--accent)"></p>
+        <!-- ===================== CHALLENGE CTA (Jan 2027 — review after 29 Jan) =====================
+             Sits directly under the number so the next step is the first thing people see. -->
+        <div class="nextstep noprint" id="challenge-cta">
+          <p><strong>Ready to start closing it?</strong> Join Your Next Move, my free five-day
+            challenge (25&ndash;29 January 2027). You&rsquo;ll get yourself into the strongest
+            possible position for your next move, where you are now or somewhere new.</p>
+          <a class="btn" href="/events/#challenge"
+             onclick="if(typeof gtag==='function')gtag('event','click_challenge',{location:'calculator'})">Save my place</a>
+        </div>
         <div class="muted">
           <ul class="assump">
             <li><strong>Everything is in today's money</strong>, so you can compare it with your
@@ -222,14 +236,6 @@
       </div>
     </div>
 
-    <!-- ===================== CHALLENGE CTA (Jan 2027 — review after 29 Jan) ===================== -->
-    <div class="gate noprint" id="challenge-cta">
-      <p><strong>Ready to start closing it?</strong> Join Your Next Move, my free five-day
-        challenge (25&ndash;29 January 2027). You&rsquo;ll get yourself into the strongest
-        possible position for your next move, where you are now or somewhere new.</p>
-      <a class="btn" href="/events/#challenge"
-         onclick="if(typeof gtag==='function')gtag('event','click_challenge',{location:'calculator'})">Save my place</a>
-    </div>
 
     <!-- ===================== SUBSCRIBE (PARKED until after the challenge) =====================
          From 21 Dec 2026 the page points people to the challenge instead of the email
@@ -551,15 +557,24 @@ var LEAD = {
   });
   update();
 
-  // GA4
-  var started = false, t;
+  /* The result stays hidden until the visitor presses Calculate, so the number and
+     the challenge box arrive together. After that it updates live as numbers change. */
+  $('calcbtn').addEventListener('click', function(){
+    update();
+    if (!model()) { gap.focus(); return; }
+    $('result').hidden = false;
+    this.textContent = 'Recalculate';
+    $('result').scrollIntoView({ behavior:'smooth', block:'start' });
+    if (typeof gtag === 'function') gtag('event', 'calculator_used', {
+      page:'calculator', gap_amount:Number(gap.value||0), age:Number(age.value||0) });
+  });
+
+  // GA4 — calculator_start on first edit; calculator_used fires on the Calculate button
+  var started = false;
   ['gap','age','ret'].forEach(function(id){
     $(id).addEventListener('input', function(){
       if (typeof gtag !== 'function') return;
       if (!started){ started = true; gtag('event', 'calculator_start', { page:'calculator' }); }
-      clearTimeout(t);
-      t = setTimeout(function(){ gtag('event', 'calculator_used', {
-        page:'calculator', gap_amount:Number(gap.value||0), age:Number(age.value||0) }); }, 1500);
     });
   });
 })();
