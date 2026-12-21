@@ -68,6 +68,8 @@
   .calc .amount input{flex:1;max-width:none}
   .result{margin-top:1.6rem;padding-top:1.6rem;border-top:1px solid var(--rule)}
   .calcbtn{margin-top:0.4rem}
+  .result .big::after{content:'*';font-size:0.55em;vertical-align:super;margin-left:0.05em}
+  .assump-head{margin:0 0 0.35rem;font-weight:600}
   .nextstep{background:#fff;border-left:3px solid var(--accent);padding:1.2rem 1.4rem;margin:0 0 1.4rem}
   .nextstep p{margin:0 0 1rem}
   .result .big{font-size:clamp(2.2rem,6vw,3.2rem);color:var(--accent);line-height:1.1;display:block;margin-bottom:0.5rem}
@@ -223,6 +225,7 @@
              onclick="if(typeof gtag==='function')gtag('event','click_challenge',{location:'calculator'})">Save my place</a>
         </div>
         <div class="muted">
+          <p class="assump-head">* Based on these assumptions:</p>
           <ul class="assump">
             <li><strong>Everything is in today's money</strong>, so you can compare it with your
               pay now.</li>
