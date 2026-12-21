@@ -142,4 +142,4 @@ The full page as it was before the change is kept in two places:
 
 - `archive/calculator-with-breakdown-2026-12.html.txt` (a plain-text copy, so it isn't
   served as a live page)
-- the git tag `calculator-breakdown-2026-12`
+- git history, at commit `586f509` (the last version with the breakdown live)
