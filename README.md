@@ -129,7 +129,7 @@ four files.
 
 ## Calculator: challenge mode (from 21 December 2026)
 
-Until the Your Next Move challenge is over (29 January 2027), `/calculator/` sends
+Until The Negotiation Head Start challenge (called Your Next Move until 22 December 2026) is over (29 January 2027), `/calculator/` sends
 people to the challenge sign-up instead of offering the email sign-up and the
 personalised breakdown.
 
@@ -147,7 +147,7 @@ The full page as it was before the change is kept in two places:
 ## Events page share preview (from 21 December 2026)
 
 Until the challenge ends, `/events/` shares on LinkedIn and elsewhere with the
-Your Next Move image (`assets/og-your-next-move-v2.jpg`) and title. The previous
+The Negotiation Head Start image (`assets/og-negotiation-head-start.jpg`) and title. The previous
 values, including the Closing The Gap image (`assets/og-closing-the-gap-v2.jpg`,
 still in `assets/`), are written in a comment just above the share tags in
 `events/index.html`, ready to paste back.
