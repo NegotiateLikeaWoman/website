@@ -71,6 +71,70 @@
   }
   footer a{color:var(--paper-alt)}
   @media(max-width:640px){ body{font-size:17px} }
+  main{display:block;padding:2.4rem 0 3rem}
+  a{color:var(--accent)}
+  .sans,.kicker,.byline{font-family:system-ui,-apple-system,sans-serif}
+  .kicker{margin-bottom:1rem}
+  h1{font-size:clamp(2rem,4.6vw,2.9rem)}
+  h2{font-size:1.75rem;font-weight:normal;line-height:1.2;margin:0 0 0.6rem}
+  .hero{display:grid;grid-template-columns:1fr 13rem;gap:2.4rem;align-items:start}
+  .hero img{width:13rem;height:13rem;border-radius:50%;object-fit:cover;object-position:center 15%}
+
+  .offer{background:var(--paper-alt);border-top:3px solid var(--accent);padding:2.2rem 2.2rem 2rem;margin:2.6rem 0}
+  .offer .strong{font-size:1.15rem}
+  .btn{display:inline-block;background:var(--accent);color:#fff;border:0;padding:0.8rem 1.5rem;cursor:pointer;
+    font-family:system-ui,-apple-system,sans-serif;font-size:0.95rem;text-decoration:none}
+  .btn:hover{background:#64202f}
+  .btn:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  details summary{list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details[open] summary{display:none}
+  form label{display:block;font-family:system-ui,-apple-system,sans-serif;font-size:0.85rem;margin:0 0 0.3rem}
+  form input:not([type=hidden]),form select{padding:0.7rem;font:16px system-ui,-apple-system,sans-serif;
+    border:1px solid var(--rule);background:#fff;color:var(--ink);width:100%;margin-bottom:1rem;border-radius:0}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+  .phone{display:flex;gap:0.5rem}
+  .phone select{width:8rem;flex:0 0 auto}
+  .consent{font-family:system-ui,-apple-system,sans-serif;font-size:0.82rem;line-height:1.5;color:var(--ink-soft)}
+  blockquote{margin:3rem 0;padding:0 0 0 1.6rem;border-left:3px solid var(--accent);font-size:1.35rem;line-height:1.45}
+  cite{display:block;font-style:normal;font-family:system-ui,-apple-system,sans-serif;font-size:0.85rem;color:var(--ink-soft);margin-top:0.8rem}
+  .read{border-top:1px solid var(--rule);padding:2.2rem 0 1rem}
+  .wrap{max-width:1080px;padding:0 1.75rem}
+  .hero{grid-template-columns:1fr 14rem;gap:4rem;align-items:center}
+  .hero img{width:14rem;height:14rem}
+  .hero .lede{max-width:36rem}
+  .bio{display:grid;grid-template-columns:1fr 2fr;gap:1.2rem 3rem;margin-top:3.4rem;align-items:center}
+  .bio img{display:block;width:100%;max-width:19rem;height:auto;margin-top:1rem}
+  .offer{display:grid;grid-template-columns:1fr 1.25fr;gap:0 3rem;margin:2.2rem 0 3rem}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .card{background:#fff;border:1px solid var(--rule);padding:1.7rem 1.6rem;display:flex;flex-direction:column;align-items:flex-start}
+  .card.wide{grid-column:span 2;border-top:3px solid var(--accent)}
+  .card h2{font-size:1.45rem}
+  .card p{font-size:1rem;line-height:1.55;color:var(--ink-soft)}
+  .card .btn{margin-top:auto;font-size:0.9rem;padding:0.7rem 1.2rem}
+  @media(max-width:640px){
+    main{padding-top:1.5rem}
+    .hero{grid-template-columns:1fr;gap:1rem}
+    .hero img{width:6rem;height:6rem}
+    .offer{margin-top:1.6rem}
+  }
+  @media(max-width:860px){
+    .grid,.bio,.offer{grid-template-columns:1fr}
+    .card.wide{grid-column:auto}
+  }
+  @media(max-width:640px){
+    body{font-size:17px}
+    main{padding-top:2.2rem}
+    .hero{grid-template-columns:1fr;gap:1.4rem}
+    .hero img{width:7.5rem;height:7.5rem;grid-row:1}
+    .offer{padding:1.6rem 1.3rem}
+    .row{grid-template-columns:1fr}
+    main{padding-top:1.5rem}
+    .hero img{display:none}
+    .offer{margin-top:1.4rem}
+    .offer>div:last-child{display:flex;flex-direction:column;align-items:flex-start}
+    .offer details{order:-1;margin-bottom:1.2rem}
+  }
 </style>
 <script src="/assets/analytics.js" defer></script>
 </head>
@@ -78,32 +142,125 @@
 
 <main>
   <div class="wrap">
-    <h1>Negotiate Like a Woman</h1>
-    <p class="lede">Negotiation strategy for women — because the risks are different, so the
-      strategy has to be.</p>
-    <p class="byline">Founded by Lucy Watson</p>
 
-    <ul class="links">
-      <li class="feature"><a href="/events/#challenge">
-        <span class="tag">Free &middot; 25&ndash;29 January 2027</span>
-        <span class="t">Your Next Move &mdash; the 5-day challenge</span>
-        <span class="d">Whether you want more where you are or you&rsquo;re ready for somewhere new, plan how
-          you&rsquo;ll negotiate pay and opportunities that reflect the value you bring. A 5-minute video a day on WhatsApp, then a live session with me on Friday.</span>
-        <span class="go">Save my place</span></a></li>
-      <li><a href="/closing-the-gap/">
-        <span class="t">Closing The Gap</span>
-        <span class="d">A 12-month programme for women who know they're leaving too much on
-          the table. Join the waitlist for the next cohort.</span></a></li>
-      <li><a href="https://www.negotiationwhisperer.co/121/">
-        <span class="t">1:1 negotiation support</span>
-        <span class="d">For a specific, high-stakes negotiation.</span></a></li>
-      <li><a href="https://lucywatsonwrites.substack.com">
-        <span class="t">The Negotiation Gap</span>
-        <span class="d">Writing on Substack.</span></a></li>
-      <li><a href="/events/">
-        <span class="t">Events and the Supper Club</span>
-        <span class="d">Virtual and in-person events, including the Negotiation Supper Club.</span></a></li>
-    </ul>
+    <div class="hero">
+      <div>
+        <div class="kicker">Negotiate Like a Woman</div>
+        <h1>Negotiation strategy for women who are done being undervalued.</h1>
+        <p class="lede">The gap between what you&rsquo;re paid and what you&rsquo;re worth isn&rsquo;t a
+          performance problem. It&rsquo;s a negotiation problem, and the standard advice often
+          backfires for women.</p>
+      </div>
+      <img src="/assets/lucy-portrait.jpg" alt="Lucy Watson" width="208" height="208">
+    </div>
+
+    <!-- ============ LEAD OFFER ============
+         The challenge until 29 January 2027. Then swap this whole block
+         for Make Your Move. Same Brevo form as /events/#challenge. -->
+    <section class="offer" id="challenge">
+      <div>
+      <div class="kicker">Free &middot; 25&ndash;29 January 2027</div>
+      <h2>Your Next Move: the 5&#8209;day challenge</h2>
+      <p class="strong">Put yourself in the strongest position to negotiate your next move.</p>
+      </div>
+      <div>
+      <p>Work out where you&rsquo;re aiming, gather the evidence of what you deliver, map who decides
+        and start talking money. Monday to Thursday, you get a 5-minute video on WhatsApp and one
+        small task. On Friday, there&rsquo;s a live session with me.</p>
+      <details>
+        <summary class="btn">Save my place</summary>
+        <form id="nrcform" method="POST" target="brevo_sink"
+          action="https://fc846cc2.sibforms.com/serve/MUIFAMdewm0cc3_0reA8JoBs0n0c6DiOW7PWu2Z2ST9qmMauI48fxASbiSjx63435FOlLNJtEf6oOhxBoRQOeDkiGGDdFGTocpbnplgEblpXpo7A87SbcZzcOB-IOZglt8hh44NJ52tIJn-TMV07O7C3XUt3Eo499tjs-SzZkwb39ii51bXZg1IkmM5obBkIl2nWU8P8XsQIat_G_Q==">
+          <div class="row">
+            <div>
+              <label for="nrc-fn">First name</label>
+              <input type="text" id="nrc-fn" name="FIRSTNAME" maxlength="200" autocomplete="given-name" required>
+            </div>
+            <div>
+              <label for="nrc-em">Email</label>
+              <input type="email" id="nrc-em" name="EMAIL" autocomplete="email" required>
+            </div>
+          </div>
+          <label for="nrc-ph">Mobile (for WhatsApp)</label>
+          <div class="phone">
+            <select name="SMS__COUNTRY_CODE" aria-label="Country code">
+                <option value="+44" selected>UK +44</option>
+                <option value="+353">Ireland +353</option>
+                <option value="+46">Sweden +46</option>
+                <option value="+47">Norway +47</option>
+                <option value="+45">Denmark +45</option>
+                <option value="+358">Finland +358</option>
+                <option value="+31">Netherlands +31</option>
+                <option value="+32">Belgium +32</option>
+                <option value="+49">Germany +49</option>
+                <option value="+33">France +33</option>
+                <option value="+41">Switzerland +41</option>
+                <option value="+34">Spain +34</option>
+                <option value="+39">Italy +39</option>
+                <option value="+351">Portugal +351</option>
+                <option value="+1">US / Canada +1</option>
+                <option value="+61">Australia +61</option>
+                <option value="+64">New Zealand +64</option>
+                <option value="+65">Singapore +65</option>
+                <option value="+852">Hong Kong +852</option>
+                <option value="+971">UAE +971</option>
+                <option value="+91">India +91</option>
+                <option value="+27">South Africa +27</option>
+                </select>
+            <input type="tel" id="nrc-ph" name="SMS" autocomplete="tel-national" placeholder="7700 900000"
+              pattern="[0-9 ()+\-]{6,20}" title="Your mobile number, digits only" required>
+          </div>
+          <input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="locale" value="en">
+          <input type="hidden" name="html_type" value="simple">
+          <p class="consent">I&rsquo;ll use your mobile to send you the challenge via WhatsApp, and afterwards a light update &mdash; a message or two a month about what&rsquo;s coming up. Your email gets challenge news and occasional news of my events and services. Leave either at any time.
+            <a href="https://www.negotiationwhisperer.co/privacy_policy">Privacy notice</a>.</p>
+          <button class="btn" type="submit">Save my place</button>
+        </form>
+        <p id="nrcdone" style="display:none">You&rsquo;re in. Check your inbox for the details.</p>
+      </details>
+      <p class="sans" style="font-size:0.88rem;margin:1rem 0 0"><a href="/events/#challenge">More about the challenge</a></p>
+      </div>
+    </section>
+
+    <blockquote>&ldquo;I would rather lie on a bed of nails than negotiate my pay. Lucy helped me
+      through the whole process &mdash; and I secured a &pound;38k p.a. increase.&rdquo;
+      <cite>Senior leader, financial services. 1:1 client</cite></blockquote>
+
+    <div class="grid">
+      <div class="card wide"><h2>The Negotiation Gap</h2>
+        <p>My Substack: how negotiation really works for women, and why the standard advice so often
+          misfires. Free to read.</p>
+        <a class="btn" href="https://lucywatsonwrites.substack.com">Read The Negotiation Gap</a></div>
+      <div class="card"><h2>1:1 support</h2>
+        <p>For a specific, high-stakes negotiation: a pay conversation, an offer, a contract, an exit.</p>
+        <a class="btn" href="https://www.negotiationwhisperer.co/121/">See 1:1 support</a></div>
+      <div class="card"><h2>Events</h2>
+        <p>Free webinars and talks, and the Negotiation Supper Club in London.</p>
+        <a class="btn" href="/events/">See events</a></div>
+      <div class="card"><h2>Book me to speak</h2>
+        <p>Talks, workshops, panels and podcasts.</p>
+        <a class="btn" href="https://calendar.app.google/Ehr7aCb1MnjQzVNe8">Book a call</a></div>
+      <div class="card"><h2>Closing The Gap</h2>
+        <p>My 12-month small-group programme. Join the waitlist for the next cohort.</p>
+        <a class="btn" href="/closing-the-gap/">Find out more</a></div>
+    </div>
+
+    <section class="bio">
+      <div>
+        <h2>About Lucy Watson</h2>
+        <img src="/assets/lucy-corporate.jpg" alt="Lucy Watson" width="686" height="610">
+      </div>
+      <div>
+      <p>I&rsquo;m a negotiation strategist and the founder of Negotiate Like a Woman. I work with
+        ambitious women on the negotiations that shape their careers and businesses, including the
+        ones that don&rsquo;t look like negotiations at all.</p>
+      <p>My background is 25 years in financial services and technology, including at Barclays and
+        Oliver Wyman, and as co-founder of an enterprise technology company.</p>
+      <p>I also took every negotiation elective on my INSEAD MBA. None of them taught me that the same
+        approach can land differently coming from a woman. That&rsquo;s the part I work on.</p>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -118,5 +275,27 @@
   </div>
 </footer>
 
+<iframe name="brevo_sink" style="display:none" title="form target"></iframe>
+<script>
+/* Challenge form: posts into the hidden iframe, then swaps to the thank-you line.
+   Brevo's SMS field wants national digits only: strip spaces and punctuation,
+   a repeated country code, and a leading trunk 0. */
+(function(){
+  var f = document.getElementById('nrcform');
+  if (!f) return;
+  f.addEventListener('submit', function(){
+    var ph = f.querySelector('input[name=SMS]');
+    var cc = f.querySelector('select[name=SMS__COUNTRY_CODE]').value.slice(1);
+    var raw = ph.value.trim(), d = raw.replace(/\D/g,'');
+    if (/^(\+|00)/.test(raw)) { d = d.replace(/^00/,''); if (d.indexOf(cc) === 0) d = d.slice(cc.length); }
+    ph.value = d.replace(/^0+/,'');
+    setTimeout(function(){
+      f.style.display = 'none';
+      document.getElementById('nrcdone').style.display = 'block';
+      if (typeof gtag === 'function') gtag('event', 'readiness_challenge_waitlist');
+    }, 250);
+  });
+})();
+</script>
 </body>
 </html>
